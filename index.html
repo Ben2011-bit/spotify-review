@@ -89,12 +89,31 @@
       color: #1DB954;
       font-weight: bold;
     }
+
+    /* Play Music Button */
+    #play-btn {
+      background-color: #1DB954;
+      border: none;
+      color: #fff;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(29,185,84,0.5);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    #play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(29,185,84,0.7);
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- AUTOPLAY BACKGROUND MUSIC -->
+  <!-- BACKGROUND MUSIC (MUTED UNTIL BUTTON CLICK) -->
   <audio id="bg-music" autoplay loop muted>
     <source src="ocean-eyes.mp3" type="audio/mpeg">
   </audio>
@@ -119,6 +138,9 @@
   <div class="page">
     <h1>Spotify Review</h1>
 
+    <!-- PLAY MUSIC BUTTON -->
+    <button id="play-btn">▶ Play Music</button>
+
     <div class="essay">
       <div class="header-info">
         Benzhamen Makambila<br>
@@ -137,15 +159,17 @@
     </div>
   </div>
 
-  <!-- UNMUTE ON FIRST CLICK -->
+  <!-- BUTTON CLICK SCRIPT -->
   <script>
     const music = document.getElementById("bg-music");
+    const playBtn = document.getElementById("play-btn");
 
-    document.addEventListener("click", () => {
+    playBtn.addEventListener("click", () => {
       music.muted = false;
       music.volume = 0.3;
       music.play();
-    }, { once: true });
+      playBtn.style.display = "none"; // hide button after click
+    });
   </script>
 
 </body>
