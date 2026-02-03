@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify Review</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #eaeaea;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .notes {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .note {
+      position: absolute;
+      bottom: -10%;
+      color: rgba(29, 185, 84, 0.6);
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% { opacity: 1; }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .page {
+      max-width: 900px;
+      padding: 50px 40px;
+      text-align: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      color: #1DB954;
+      font-size: 3rem;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .essay {
+      background: #181818;
+      border-radius: 14px;
+      padding: 40px;
+      text-align: left;
+      line-height: 1.7;
+      box-shadow: 0 0 25px rgba(29,185,84,0.15);
+    }
+
+    .header-info {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    .essay p {
+      margin-bottom: 18px;
+    }
+
+    .rating {
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 25px;
+      color: #1DB954;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- AUTOPLAY BACKGROUND MUSIC -->
+  <audio id="bg-music" autoplay loop muted>
+    <source src="ocean-eyes.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- FLOATING MUSIC NOTES -->
+  <div class="notes">
+    <span class="note" style="left:5%; font-size:20px; animation-duration:6s;">♪</span>
+    <span class="note" style="left:10%; font-size:28px; animation-duration:9s;">♫</span>
+    <span class="note" style="left:18%; font-size:22px; animation-duration:7s;">♬</span>
+    <span class="note" style="left:25%; font-size:30px; animation-duration:10s;">♩</span>
+    <span class="note" style="left:32%; font-size:24px; animation-duration:8s;">♪</span>
+    <span class="note" style="left:40%; font-size:34px; animation-duration:12s;">♫</span>
+    <span class="note" style="left:48%; font-size:20px; animation-duration:6s;">♬</span>
+    <span class="note" style="left:55%; font-size:32px; animation-duration:11s;">♩</span>
+    <span class="note" style="left:63%; font-size:26px; animation-duration:9s;">♪</span>
+    <span class="note" style="left:70%; font-size:28px; animation-duration:7s;">♫</span>
+    <span class="note" style="left:78%; font-size:22px; animation-duration:8s;">♬</span>
+    <span class="note" style="left:85%; font-size:36px; animation-duration:13s;">♩</span>
+    <span class="note" style="left:92%; font-size:24px; animation-duration:9s;">♪</span>
+  </div>
+
+  <div class="page">
+    <h1>Spotify Review</h1>
+
+    <div class="essay">
+      <div class="header-info">
+        Benzhamen Makambila<br>
+        Ms. Rotimi<br>
+        English I<br>
+        2 February 2026
+      </div>
+
+      <p>
+        Spotify has become an essential influence in my life, acting as a constant anchor that has helped me explore my own essence through every journey of my life. I am ever so more grateful for the way this app has turned a massive universe of music produced by artists into something that feels deeply personal and reachable in an instant. Thank you, Spotify.
+      </p>
+
+      <div class="rating">
+        ★★★★☆ 4.5 / 5
+      </div>
+    </div>
+  </div>
+
+  <!-- UNMUTE ON FIRST CLICK -->
+  <script>
+    const music = document.getElementById("bg-music");
+
+    document.addEventListener("click", () => {
+      music.muted = false;
+      music.volume = 0.3;
+      music.play();
+    }, { once: true });
+  </script>
+
+</body>
+</html>
